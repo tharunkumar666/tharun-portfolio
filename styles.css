@@ -88,8 +88,7 @@ strong { font-weight: 600; }
 .top { position: sticky; top: 0; z-index: 20; height: var(--top); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--rule); }
 .top-in { height: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .mark { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; letter-spacing: -0.01em; margin-right: auto; }
-.mono-tile { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--ink); color: var(--accent); font: 600 12px var(--mono); }
-:root[data-theme="dark"] .mono-tile { background: var(--accent-bg); }
+.profile-tile { display: block; flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
 .nav { display: flex; gap: 2px; scroll-target-group: auto; }
 .nav a { position: relative; padding: 6px 10px; border-radius: 6px; color: var(--grey); text-decoration: none; font-size: 14.5px; transition: color .15s, background .15s; }
 .nav a:hover { color: var(--ink); background: var(--band); }
