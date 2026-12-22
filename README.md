@@ -1,4 +1,4 @@
-# Tharun Kumar M. — portfolio
+# Tharun Kumar M. - portfolio
 
 A static portfolio built with HTML, CSS and vanilla JavaScript. There is no build step or package install.
 
