@@ -1,5 +1,5 @@
 /* Hallmark · shape: Catalogue (kept content, new order) · genre: editorial · theme: Ink (deal: manual, picked for readability by request) · redesign: full · job: hire · modes: light+dark · ink: paper
- * logos: the user’s own FYERS, IIT Patna, IIT Bombay, NCET, NCMS and NISM marks on one tile colour that holds in both modes · avatar: the user’s photo in the nav and as the favicon
+ * logos: FYERS, IIT Patna, IIT Bombay, NCET, NCMS, NISM, Oracle and Databricks marks, the IITs on round tiles and the rest on rounded rectangles, on one tile colour that holds in both modes · avatar: the user’s photo in the nav and as the favicon
  * hero: Settled · nav: edge-aligned bar, four destinations, the theme toggle and the email · footer: statement · imagery: screenshots 2 (capture.mjs) · signature: two live screens, FinSage over Haven, standing in depth beside the name
  * motion: 3D by request: one settle on the hero screens, one view-timeline tilt on the project screens; transform and opacity only, end state at rest
  * readability by request: body 18px at 1.65 in ink-2, labels 15px or larger, headings Epilogue 700, no weight under 400 in light
@@ -10,6 +10,7 @@
 /* Hallmark · reworded "live for young investors" to "a personal project for young investors", "Tirion runs" to "pull requests that passed every check", dropped the Forage simulations and the badge-level Databricks item · the recruiter and HR review asked for plain words and less padding */
 /* Hallmark · waive 44c · the screen stack paints from y 255 to y 742 beside the text, centred on it · the FinSage and Haven screens fill the hero, the linter reads the text block alone */
 /* Hallmark · waive 79 · the stack’s front screen ends at y 742 of 900 · the two live screens carry the lower hero, the copy stays at a headline and one sentence */
+/* Hallmark · dismissed 76 · the Commons files are the Oracle and Databricks logos, not photographs · they mark the user’s own certificates from those companies, so no photo credit applies */
 /* Hallmark · dropped #strategy notebook · the user agreed to move it out of the lead */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -50,12 +51,12 @@ a:hover { text-decoration-color: var(--color-accent); }
 .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; outline: var(--rule-hair) solid var(--color-rule); outline-offset: -1px; background: var(--color-paper-3); }
 
 /* Logo tiles: one light tile in both modes, so every mark keeps its own colours */
-.tile { display: inline-grid; place-items: center; flex: none; width: 76px; height: 48px; padding: var(--space-2xs); border-radius: 8px; background: var(--color-tile); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-tile-edge); }
-.tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.tile--l { width: 64px; height: 64px; padding: var(--space-xs); }
-.win-head .tile { width: 96px; height: 64px; }
+.tile { display: inline-grid; place-items: center; flex: none; overflow: hidden; background: var(--color-tile); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-tile-edge); }
+.tile img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tile--round { width: 60px; height: 60px; padding: var(--space-xs); border-radius: 50%; }
+.tile--rect { width: 92px; height: 52px; padding: var(--space-xs); border-radius: 10px; }
+.tile--l { width: 64px; height: 64px; padding: var(--space-xs); border-radius: 12px; }
 .logo-head { display: flex; align-items: center; gap: var(--space-md); }
-.win-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-2xs); }
 .pairs dt { display: flex; align-items: center; gap: var(--space-sm); }
 .nav nav { display: flex; gap: var(--space-lg); margin-right: var(--space-md); }
 .nav nav a { font-size: var(--text-label); font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -134,7 +135,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 #record h2, #study h2 { margin-bottom: var(--space-2xl); }
 .record { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--space-3xl); }
 .wins, .earlier { list-style: none; margin: 0; padding: 0; border-top: var(--rule-hair) solid var(--color-ink); }
-.wins li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.wins li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; align-items: start; gap: var(--space-md); padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .place { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; color: var(--color-ink); line-height: 1.1; }
 .earlier li { padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .earlier h3 { margin-bottom: var(--space-2xs); }
@@ -142,7 +143,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 /* Study */
 .study { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); }
 .pairs { margin: 0; border-top: var(--rule-hair) solid var(--color-ink); }
-.pairs div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.pairs div { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 2.2fr); gap: var(--space-lg); align-items: center; padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .pairs dt { font-size: var(--text-body); font-weight: 600; color: var(--color-ink); }
 .pairs dd { margin: 0; }
 
@@ -182,6 +183,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 }
 @media (max-width: 40rem) {
   .pairs div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
-  .wins li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  .wins li { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-md); }
+  .wins li .place { grid-column: 1 / -1; }
   .email { font-size: var(--text-md); white-space: nowrap; }
 }
