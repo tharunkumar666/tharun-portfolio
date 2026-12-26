@@ -1,70 +1,60 @@
+// Theme toggle, copy the email, one reveal, and the current nav link.
 (() => {
-  const root = document.documentElement;
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-
-  $('#year').textContent = new Date().getFullYear();
-
-  /* Theme */
-  const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const themeButton = $('#theme');
-  const syncThemeControl = () => {
-    themeButton.setAttribute('aria-label', dark() ? 'Use light theme' : 'Use dark theme');
-    $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
-  };
-  syncThemeControl();
-  $('#theme').addEventListener('click', () => {
-    root.dataset.theme = dark() ? 'light' : 'dark';
-    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-    syncThemeControl();
-  });
-
-  /* Mobile menu */
-  const burger = $('#burger'), nav = $('#nav');
-  const setMenu = open => {
-    nav.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Close site navigation' : 'Open site navigation');
-  };
-  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  $$('a', nav).forEach(a => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', e => {
-    if (e.key === 'Escape' && nav.classList.contains('open')) {
-      setMenu(false);
-      burger.focus();
-    }
-  });
-  matchMedia('(min-width: 961px)').addEventListener('change', () => setMenu(false));
-
-  /* Current section in nav */
-  const links = $$('a', nav);
-  const setCurrentLink = current => {
-    links.forEach(a => {
-      const on = a === current;
-      a.classList.toggle('on', on);
-      on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  // Light and dark: one button flips data-mode on <html> and remembers it.
+  const modeBtn = document.getElementById('mode');
+  if (modeBtn) {
+    const root = document.documentElement;
+    const current = () => root.dataset.mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const paint = () => {
+      const dark = current() === 'dark';
+      modeBtn.setAttribute('aria-pressed', String(dark));
+      modeBtn.querySelector('[data-label]').textContent = dark ? 'Light theme' : 'Dark theme';
+    };
+    modeBtn.addEventListener('click', () => {
+      root.dataset.mode = current() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('mode', root.dataset.mode); } catch {}
+      paint();
     });
+    paint();
+  }
+  const toast = document.getElementById('toast');
+  const say = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(say.t);
+    say.t = setTimeout(() => toast.classList.remove('is-on'), 2200);
   };
-  if (CSS.supports('scroll-target-group: auto')) {
-    const syncCurrentLink = () => setCurrentLink($('.nav a:target-current'));
-    syncCurrentLink();
-    addEventListener('scrollend', syncCurrentLink);
-  } else {
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) setCurrentLink(links.find(a => a.hash === '#' + e.target.id));
-    }), { rootMargin: '-40% 0px -55% 0px' });
-    $$('section[id]').forEach(s => io.observe(s));
+
+  const copy = document.getElementById('copy');
+  if (copy) {
+    copy.addEventListener('click', async () => {
+      const email = 'tharunkumarm2405@gmail.com';
+      try { await navigator.clipboard.writeText(email); say('Email copied'); }
+      catch { say(email); }
+    });
   }
 
+  // One reveal, visible by default: only .js pages hide [data-reveal] until it scrolls in.
+  const reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-in'));
+  }
 
-  /* Copy email */
-  const toast = $('#toast');
-  $('#copy').addEventListener('click', async () => {
-    const email = 'tharunkumarm2405@gmail.com';
-    try { await navigator.clipboard.writeText(email); toast.textContent = 'Email copied'; }
-    catch { toast.textContent = email; }
-    toast.classList.add('show');
-    clearTimeout(toast.t);
-    toast.t = setTimeout(() => toast.classList.remove('show'), 1800);
-  });
+  // The nav link for the section in view.
+  const links = [...document.querySelectorAll('header nav a[href^="#"]')];
+  const targets = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === `#${e.target.id}`));
+    }), { rootMargin: '-40% 0px -55% 0px' });
+    targets.forEach((t) => spy.observe(t));
+    addEventListener('scroll', () => { if (scrollY < innerHeight * 0.5) links.forEach((a) => a.removeAttribute('aria-current')); }, { passive: true });
+  }
 })();

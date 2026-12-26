@@ -1,6 +1,6 @@
-# Tharun Kumar M. - portfolio
+# Tharun Kumar M, portfolio
 
-A static portfolio built with HTML, CSS and vanilla JavaScript. There is no build step or package install.
+A static portfolio built with HTML, CSS and vanilla JavaScript. There is no build step or package install. It has a light and a dark theme: it follows the visitor's system setting until they use the theme button, then remembers their choice.
 
 ## Preview locally
 
@@ -16,13 +16,20 @@ Open http://localhost:5173.
 
 For Vercel, push this folder to GitHub, import the repository, choose **Other** as the framework, and deploy. GitHub Pages also works from the repository root.
 
+## Files
+
+- `index.html`: the page content and navigation.
+- `tokens.css`: every colour, font and size, for the light theme and the dark theme (`[data-mode="dark"]` and the `prefers-color-scheme` block).
+- `base.css`: shared base rules (layout container, focus rings, reduced motion).
+- `styles.css`: the page's own layout and components.
+- `script.js`: the theme toggle, copy-email button and current-section highlight in the nav.
+- `assets/profile.png`: the photo in the nav, also used as the favicon.
+- `assets/logos/`: cleaned and cropped logos for IIT Bombay, NCET, NCMS and NISM. The FYERS and IIT Patna logos load from their own sites.
+- `assets/screens/`: screenshots of the live FinSage and Haven apps.
+
 ## Editing the site
 
-- Page content and navigation are in `index.html`.
-- Supplied NCET, NCMS, IIT Bombay and NISM logos are stored in `assets/` and load locally with the portfolio.
-- Colours, spacing, typography and responsive layouts are in `styles.css`.
-- Theme control, mobile navigation, current-section highlighting and copy-email behavior are in `script.js`.
-- To add a project, copy an `<article class="pcard">` into `.pgrid` and keep its description specific to verified work.
-- To add a skill, copy a row in `.skills tbody` and provide `data-label` values for the two cells so mobile layouts retain their labels.
-
-The site respects reduced-motion settings and provides light and dark themes. Keep strategy descriptions clearly labelled as experiments; add performance results only when they can be supported with reproducible evidence.
+- Change a colour in `tokens.css` and set its dark value in both dark blocks, so the two themes stay in step.
+- To add a build, copy an `<li>` in the "Three builds" list and add a section like FinSage or Haven.
+- Keep descriptions to verified work, and label trading and finance projects as educational.
+- The 3D motion uses `transform` and `opacity` only and switches off for visitors who ask for reduced motion.
