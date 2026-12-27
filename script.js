@@ -8,6 +8,8 @@
     const paint = () => {
       const dark = current() === 'dark';
       modeBtn.setAttribute('aria-pressed', String(dark));
+      modeBtn.dataset.state = dark ? 'dark' : 'light';
+      modeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
       modeBtn.querySelector('[data-label]').textContent = dark ? 'Light theme' : 'Dark theme';
     };
     modeBtn.addEventListener('click', () => {
@@ -17,6 +19,21 @@
     });
     paint();
   }
+  // Mobile menu: the button opens the nav as a panel; a link, Escape or a wide screen closes it.
+  const menuBtn = document.getElementById('menu');
+  const header = document.querySelector('header.nav');
+  if (menuBtn && header) {
+    const setOpen = (open) => {
+      header.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menuBtn.addEventListener('click', () => setOpen(!header.classList.contains('is-open')));
+    header.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); } });
+    matchMedia('(min-width: 60.0625rem)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
   const toast = document.getElementById('toast');
   const say = (msg) => {
     if (!toast) return;
