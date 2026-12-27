@@ -20,14 +20,20 @@
   <header class="nav">
     <div class="container nav-in">
       <a class="mark" href="#main"><img class="avatar" src="assets/profile.png" alt="" width="40" height="40" />Tharun Kumar M</a>
-      <nav aria-label="Primary">
+      <nav id="site-nav" aria-label="Primary">
         <a href="#builds">Builds</a>
         <a href="#work">Experience</a>
         <a href="#record">Record</a>
         <a href="#study">Study</a>
+        <a class="btn btn--primary nav-panel-cta" href="mailto:tharunkumarm2405@gmail.com">Email me</a>
       </nav>
-      <button class="btn btn--quiet mode" id="mode" type="button" aria-pressed="false"><span data-label>Dark theme</span></button>
+      <button class="btn btn--quiet icon-btn mode" id="mode" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="mode-label" data-label>Dark theme</span>
+      </button>
       <a class="btn btn--primary nav-cta" href="mailto:tharunkumarm2405@gmail.com">Email me</a>
+      <button class="btn btn--quiet icon-btn menu" id="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
     </div>
   </header>
 
@@ -102,7 +108,7 @@
         </figure>
         <div class="split-text">
           <h2 id="haven-h">Haven</h2>
-          <p class="lead">Built for WinterHacks 2026 on AWS. College students find another student going the same way home, on the same day.</p>
+          <p class="lead">A live app on AWS where college students find another student going the same way home, on the same day.</p>
           <ul class="points">
             <li><strong>Private by design.</strong> Nobody is listed until you say where you are going.</li>
             <li><strong>Students only.</strong> College email is checked at sign-up and on every request.</li>
@@ -120,7 +126,7 @@
       <div class="container">
         <div class="head-split">
           <h2 id="crew-h">Night Shift Crew</h2>
-          <p class="lead">Built for the WeMakeDevs Night Shift hackathon. A team of AI agents fixes code-quality issues overnight and leaves pull requests to review in the morning.</p>
+          <p class="lead">A team of AI agents that fixes code-quality issues overnight and leaves pull requests to review in the morning.</p>
         </div>
         <dl class="figures">
           <div><dt>Unattended overnight</dt><dd>6.5<span> hours</span></dd></div>
@@ -146,10 +152,10 @@
         </div>
         <ul class="work-list">
           <li><strong>AI moderation.</strong> Implemented AI-assisted spam filtering in Discourse, reducing hundreds of generic spam posts a month to almost none.</li>
-          <li><strong>Reporting.</strong> Worked on a SQL-based reporting system with reusable queries, reducing recurring report turnaround from half a day to a couple of minutes.</li>
           <li><strong>Automation.</strong> Built automations for community and product-content publishing, including AI content workflows and bots.</li>
           <li><strong>Community migration.</strong> Led the community migration from Bettermode to Discourse, coordinating requirements, content and data mapping, categories, threads, reactions, tags, SEO metadata and continuity. Annual costs were around ₹18 to 19 lakh before migration; server maintenance now costs under ₹1 lakh a year.</li>
-        </ul>
+                  <li><strong>Reporting.</strong> Worked on a SQL-based reporting system with reusable queries, reducing recurring report turnaround from half a day to a couple of minutes.</li>
+</ul>
       </div>
     </section>
 
@@ -179,13 +185,13 @@
       <div class="container">
         <h2 id="study-h">Study, certificates and tools</h2>
         <div class="study">
-          <dl class="pairs">
-            <div><dt><span class="tile tile--round"><img src="https://www.iitp.ac.in/images/iitp-logo.png" alt="IIT Patna logo" width="48" height="48" /></span>IIT Patna</dt><dd>M.Tech, Artificial Intelligence and Data Science, expected Jul 2028</dd></div>
-            <div><dt><span class="tile tile--rect"><img src="assets/logos/ncet.png" alt="NCET logo" width="605" height="315" /></span>NCET Bengaluru</dt><dd>B.E., Artificial Intelligence and Machine Learning, Jul 2025</dd></div>
-            <div><dt><span class="tile tile--rect"><img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle logo" width="96" height="48" /></span>Oracle</dt><dd>OCI Generative AI Professional, OCI Data Science Professional, AI Foundations Associate, Data Platform Foundations Associate</dd></div>
-            <div><dt><span class="tile tile--rect"><img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Databricks_Logo.png" alt="Databricks logo" width="96" height="48" /></span>Databricks</dt><dd>AI Agent Fundamentals accreditation</dd></div>
-            <div><dt><span class="tile tile--rect"><img src="assets/logos/nism.png" alt="NISM logo" width="232" height="158" /></span>NISM</dt><dd>Series VII, valid to 17 Feb 2029. Series VIII, valid to 3 Dec 2028</dd></div>
-            <div><dt>Courses</dt><dd>Building Systems with the ChatGPT API, DeepLearning.AI</dd></div>
+          <dl class="pairs pairs--logos">
+            <div><dt><span class="slot"><span class="tile tile--round"><img src="https://www.iitp.ac.in/images/iitp-logo.png" alt="IIT Patna logo" width="48" height="48" /></span></span>IIT Patna</dt><dd>M.Tech, Artificial Intelligence and Data Science, expected Jul 2028</dd></div>
+            <div><dt><span class="slot"><span class="tile tile--rect"><img src="assets/logos/ncet.png" alt="NCET logo" width="605" height="315" /></span></span>NCET Bengaluru</dt><dd>B.E., Artificial Intelligence and Machine Learning, Jul 2025</dd></div>
+            <div><dt><span class="slot"><span class="tile tile--rect"><img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg" alt="Oracle logo" width="96" height="48" /></span></span>Oracle</dt><dd>OCI Generative AI Professional, OCI Data Science Professional, AI Foundations Associate, Data Platform Foundations Associate</dd></div>
+            <div><dt><span class="slot"><span class="tile tile--rect"><img src="https://upload.wikimedia.org/wikipedia/commons/6/63/Databricks_Logo.png" alt="Databricks logo" width="96" height="48" /></span></span>Databricks</dt><dd>AI Agent Fundamentals accreditation</dd></div>
+            <div><dt><span class="slot"><span class="tile tile--rect"><img src="assets/logos/nism.png" alt="NISM logo" width="232" height="158" /></span></span>NISM</dt><dd>Series VII, valid to 17 Feb 2029. Series VIII, valid to 3 Dec 2028</dd></div>
+            <div><dt><span class="slot" aria-hidden="true"></span>Courses</dt><dd>Building Systems with the ChatGPT API, DeepLearning.AI</dd></div>
           </dl>
           <dl class="pairs">
             <div><dt>GenAI</dt><dd>LLM APIs, Gemini, OpenRouter, Amazon Bedrock, prompt engineering</dd></div>
@@ -209,7 +215,6 @@
         <a href="https://www.linkedin.com/in/tharun-kumar-m-b8b92b215/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/tharunkumar666" target="_blank" rel="noopener">GitHub</a>
       </div>
-      <p class="legal">My personal work and views are not affiliated with or endorsed by FYERS. Nothing here is investment advice or a recommendation to trade; investments are subject to market risk, and simulated or historical results do not predict future returns.</p>
       <p class="legal">© 2026 Tharun Kumar M</p>
     </div>
   </footer>
