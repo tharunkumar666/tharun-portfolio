@@ -16,6 +16,7 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="container nav-in">
@@ -78,69 +79,78 @@
     </section>
 
     <!-- FinSage -->
-    <section class="sec sec--tint" id="finsage" aria-labelledby="fs-h" tabindex="-1">
-      <div class="container split">
-        <div class="split-text">
-          <h2 id="fs-h">FinSage</h2>
-          <p class="lead">A personal project for young investors in India: stocks, funds, debts and goals in one free place, in rupees.</p>
-          <ul class="points">
-            <li><strong>Prices that keep up.</strong> Holdings found by name, refreshed twice a day from Yahoo Finance and AMFI.</li>
-            <li><strong>Buys, sells and returns.</strong> Each holding keeps its trades, with profit from sales, long or short term, and a yearly return (XIRR).</li>
-            <li><strong>Value over time.</strong> A daily chart of what your holdings were worth against what you put in.</li>
-            <li><strong>NSE market view.</strong> Indices, sectors, India VIX and each held stock against the Nifty 50.</li>
-            <li><strong>AI that explains.</strong> Gemini, with OpenRouter as a fallback, explains the portfolio and never recommends a trade.</li>
-          </ul>
-          <p class="stackline">React, TypeScript, Recharts, Supabase Edge Functions, PostgreSQL with row-level security, Gemini, Vercel</p>
-          <p class="links"><a href="https://fin-sage-olive.vercel.app" target="_blank" rel="noopener">Open the live app</a><a href="https://github.com/tharunkumar666/finSage" target="_blank" rel="noopener">Code on GitHub</a></p>
-        </div>
-        <figure class="frame tilt" data-slot="finsage" data-kind="product">
-          <img src="assets/screens/finsage-home-desktop.webp" alt="FinSage home screen: a money map of investments, goals and debt" width="1800" height="1125" loading="lazy" />
-        </figure>
-      </div>
+    <section class="sec project sec--tint" id="finsage" aria-labelledby="fs-h" tabindex="-1">
       <div class="container">
-        <p class="caveat">Educational project. Outputs are illustrative and are not personalised investment advice. FinSage is not registered with SEBI as an investment adviser, and its outputs should not be used to make investment decisions.</p>
+        <div class="head-split">
+          <h2 id="fs-h">FinSage</h2>
+          <p class="lead">A personal project for young investors in India: stocks, funds, debts and goals in rupees.</p>
+        </div>
+        <div class="project-grid">
+          <div class="pg-left">
+            <figure class="frame shot-wide rise" data-slot="finsage" data-kind="product">
+            <img src="assets/screens/finsage-home-desktop.webp" alt="FinSage home screen: a money map of investments, goals and debt" width="1800" height="840" loading="lazy" />
+          </figure>
+            <div class="project-meta">
+            <ul class="chips" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Recharts</li><li>Supabase</li><li>PostgreSQL</li><li>Gemini</li><li>Vercel</li></ul>
+            <p class="links"><a href="https://fin-sage-olive.vercel.app" target="_blank" rel="noopener">Open the live app</a><a href="https://github.com/tharunkumar666/finSage" target="_blank" rel="noopener">Code on GitHub</a></p>
+          <p class="caveat">Educational project, not investment advice. FinSage is not registered with SEBI.</p>
+          </div>
+          </div>
+          <div class="pg-right">
+            <dl class="figures figures--compact"><div><dt>Price refreshes, Yahoo Finance and AMFI</dt><dd>2<span> a day</span></dd></div><div><dt>World market briefing refresh</dt><dd>15<span> min</span></dd></div><div><dt>Tables behind row-level security</dt><dd>24</dd></div></dl>
+            <ul class="points points--side"><li><strong>Trades and returns.</strong> Buys, sells, profit from sales and XIRR for each holding.</li><li><strong>Value over time.</strong> A daily chart against what you put in.</li><li><strong>AI that explains.</strong> Gemini reviews the portfolio and never recommends a trade.</li></ul>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- SaathVerse -->
-    <section class="sec" id="saathverse" aria-labelledby="sv-h" tabindex="-1">
-      <div class="container split split--flip">
-        <figure class="frame tilt tilt--flip" data-slot="saathverse" data-kind="product">
-          <img src="assets/screens/saathverse-home-desktop.webp" alt="SaathVerse home screen: someone on your campus already knows how" width="1800" height="1125" loading="lazy" />
-        </figure>
-        <div class="split-text">
+    <section class="sec project" id="saathverse" aria-labelledby="sv-h" tabindex="-1">
+      <div class="container">
+        <div class="head-split">
           <h2 id="sv-h">SaathVerse</h2>
-          <p class="lead">A live platform for a campus, built with Harshit Verma and Rishabh Jaiswal. Students find classmates by skill, chat, join clubs and build teams.</p>
-          <ul class="points">
-            <li><strong>Private by design.</strong> Each college is separate, students join with their college email, and chats are end-to-end encrypted.</li>
-            <li><strong>Today on campus.</strong> A daily card and a morning summary: club events, hackathons closing soon and new students in your branch.</li>
-            <li><strong>Startups students can trust.</strong> Campus backing replaces an AI score, and a private AI pitch check quotes the founder’s own words and verifies every quote.</li>
-            <li><strong>Tested permissions.</strong> 74 checks on a real backend decide who may read, change and remove what, with nightly backups.</li>
-          </ul>
-          <p class="stackline">React, TypeScript, Supabase with row-level security, Cloudflare Workers, web push notifications, Docker</p>
-          <p class="links"><a href="https://saathverse.com" target="_blank" rel="noopener">Open saathverse.com</a></p>
+          <p class="lead">A live campus platform, built with Harshit Verma and Rishabh Jaiswal: find classmates by skill, chat, join clubs and build teams.</p>
+        </div>
+        <div class="project-grid">
+          <div class="pg-left">
+            <figure class="frame shot-wide rise" data-slot="saathverse" data-kind="product">
+            <img src="assets/screens/saathverse-home-desktop.webp" alt="SaathVerse home screen: someone on your campus already knows how" width="1800" height="850" loading="lazy" />
+          </figure>
+            <div class="project-meta">
+            <ul class="chips" aria-label="Built with"><li>React</li><li>TypeScript</li><li>Supabase</li><li>Cloudflare Workers</li><li>Web push</li><li>Docker</li></ul>
+            <p class="links"><a href="https://saathverse.com" target="_blank" rel="noopener">Open saathverse.com</a></p>
+          </div>
+          </div>
+          <div class="pg-right">
+            <dl class="figures figures--compact"><div><dt>Backend permission checks</dt><dd>74</dd></div><div><dt>Morning summary, only on days with news</dt><dd>8:30<span> am</span></dd></div><div><dt>Private space per college, encrypted chat</dt><dd>1</dd></div></dl>
+            <ul class="points points--side"><li><strong>Private by design.</strong> College email sign-up and end-to-end encrypted chats.</li><li><strong>Today on campus.</strong> Club events, closing hackathons and new classmates, every day.</li><li><strong>Startups you can trust.</strong> Campus backing, and an AI pitch check that verifies its quotes.</li></ul>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Haven -->
-    <section class="sec sec--tint" id="haven" aria-labelledby="haven-h" tabindex="-1">
-      <div class="container split">
-        <div class="split-text">
+    <section class="sec project sec--tint" id="haven" aria-labelledby="haven-h" tabindex="-1">
+      <div class="container">
+        <div class="head-split">
           <h2 id="haven-h">Haven</h2>
-          <p class="lead">A live app on AWS where college students find another student going the same way home, on the same day.</p>
-          <ul class="points">
-            <li><strong>Private by design.</strong> Nobody is listed until you say where you are going.</li>
-            <li><strong>Students only.</strong> College email is checked at sign-up and on every request.</li>
-            <li><strong>Fog check.</strong> Three hours before the trip, it emails a fog and cold reading for the route.</li>
-            <li><strong>Careful AI.</strong> An Amazon Bedrock assistant sees only what the person asking can see.</li>
-          </ul>
-          <p class="stackline">AWS Lambda, DynamoDB, Cognito, EventBridge, SES, Bedrock, SAM, React</p>
-          <p class="links"><a href="https://haven-d3h.pages.dev" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/tharunkumar666/haven" target="_blank" rel="noopener">Code on GitHub</a></p>
+          <p class="lead">A live app on AWS where college students find someone going the same way home, on the same day.</p>
         </div>
-        <figure class="frame tilt" data-slot="haven" data-kind="product">
-          <img src="assets/screens/haven-home-desktop.webp" alt="Haven home screen: say where you are going" width="1800" height="1125" loading="lazy" />
-        </figure>
+        <div class="project-grid">
+          <div class="pg-left">
+            <figure class="frame shot-wide rise" data-slot="haven" data-kind="product">
+            <img src="assets/screens/haven-home-desktop.webp" alt="Haven home screen: say where you are going" width="1800" height="990" loading="lazy" />
+          </figure>
+            <div class="project-meta">
+            <ul class="chips" aria-label="Built with"><li>AWS Lambda</li><li>DynamoDB</li><li>Cognito</li><li>EventBridge</li><li>SES</li><li>Bedrock</li><li>React</li></ul>
+            <p class="links"><a href="https://haven-d3h.pages.dev" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/tharunkumar666/haven" target="_blank" rel="noopener">Code on GitHub</a></p>
+          </div>
+          </div>
+          <div class="pg-right">
+            <dl class="figures figures--compact"><div><dt>Students listed until you name a route</dt><dd>0</dd></div><div><dt>Fog check before every trip</dt><dd>3<span> h</span></dd></div><div><dt>And the 1091 helpline on every trip</dt><dd>112</dd></div></dl>
+            <ul class="points points--side"><li><strong>Students only.</strong> College email, checked on every request.</li><li><strong>Fog check.</strong> A fog and cold reading for the route, emailed before you leave.</li><li><strong>Careful AI.</strong> A Bedrock assistant sees only what you can see.</li></ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -157,11 +167,11 @@
           <div><dt>Merged without a person</dt><dd>0</dd></div>
         </dl>
         <div class="crew-cols">
-          <p>A fix is marked ready only when the tests pass, the issue is gone and SonarQube’s quality gate passes on that exact commit.</p>
-          <p>If the crew is stopped mid-fix, it picks up from its last saved step without repeating finished work.</p>
-          <p>Each fix is limited to one file and 40 lines, with a spending cap for the night.</p>
+          <p><strong>Checked four ways.</strong> Tests, the issue gone, SonarQube’s gate and a final review.</p>
+          <p><strong>Crash-safe.</strong> Stopped mid-fix, it resumes from its last saved step.</p>
+          <p><strong>Kept small.</strong> One file and 40 lines per fix, with a spending cap.</p>
         </div>
-        <p class="stackline">TypeScript, Omega agents, Sonar’s Tirion, SonarQube Cloud, Amazon Bedrock, GitHub Actions</p>
+        <ul class="chips" aria-label="Built with"><li>TypeScript</li><li>Omega agents</li><li>Sonar’s Tirion</li><li>SonarQube Cloud</li><li>Amazon Bedrock</li><li>GitHub Actions</li></ul>
         <p class="links"><a href="https://github.com/tharunkumar666/night-shift-crew" target="_blank" rel="noopener">Code and run logs on GitHub</a></p>
       </div>
     </section>

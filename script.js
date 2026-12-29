@@ -12,10 +12,24 @@
       modeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
       modeBtn.querySelector('[data-label]').textContent = dark ? 'Light theme' : 'Dark theme';
     };
-    modeBtn.addEventListener('click', () => {
+    const flip = () => {
       root.dataset.mode = current() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('mode', root.dataset.mode); } catch {}
       paint();
+    };
+    // The new theme spreads out from the button as a growing circle, where the browser can draw it.
+    modeBtn.addEventListener('click', () => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      modeBtn.classList.remove('is-turning'); void modeBtn.offsetWidth; modeBtn.classList.add('is-turning');
+      if (calm || !document.startViewTransition) { flip(); return; }
+      const b = modeBtn.getBoundingClientRect();
+      const x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const t = document.startViewTransition(flip);
+      t.ready.then(() => {
+        root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+          { duration: 700, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' });
+      }).catch(() => {});
     });
     paint();
   }
@@ -32,6 +46,31 @@
     header.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('is-open')) { setOpen(false); menuBtn.focus(); } });
     matchMedia('(min-width: 60.0625rem)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+  }
+
+  // Figures count up from zero the first time they come into view.
+  const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calmMotion && 'IntersectionObserver' in window) {
+    const nums = [...document.querySelectorAll('.figures dd')].map((dd) => {
+      const node = dd.firstChild;
+      if (!node || node.nodeType !== 3) return null;
+      const m = node.textContent.trim().match(/^(\d+)(\.\d+)?$/);
+      return m ? { node, end: parseFloat(m[0]), dp: m[2] ? m[2].length - 1 : 0, text: node.textContent } : null;
+    }).filter(Boolean);
+    const counter = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      counter.unobserve(e.target);
+      const n = nums.find((x) => x.node.parentElement === e.target);
+      if (!n || n.end === 0) return;
+      const start = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - start) / 1100), eased = 1 - Math.pow(1 - p, 3);
+        n.node.textContent = p < 1 ? (n.end * eased).toFixed(n.dp) : n.text;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: 0.6 });
+    nums.forEach((n) => counter.observe(n.node.parentElement));
   }
 
   const toast = document.getElementById('toast');
