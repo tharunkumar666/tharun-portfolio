@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tharun Kumar M | GenAI apps and AI agents</title>
-  <meta name="description" content="Tharun Kumar M builds GenAI apps and AI agents: FinSage, Haven and Night Shift Crew. Product &amp; Community Specialist at FYERS and M.Tech student in AI and Data Science at IIT Patna." />
+  <meta name="description" content="Tharun Kumar M builds GenAI apps and AI agents: FinSage, SaathVerse, Haven and Night Shift Crew. Product &amp; Community Specialist at FYERS and M.Tech student in AI and Data Science at IIT Patna." />
   <link rel="icon" type="image/png" sizes="128x128" href="assets/profile.png" />
   <link rel="apple-touch-icon" href="assets/profile.png" />
   <meta property="og:image" content="assets/profile.png" />
@@ -65,11 +65,12 @@
     <section class="sec" id="builds" aria-labelledby="builds-h" tabindex="-1">
       <div class="container">
         <div class="head-split">
-          <h2 id="builds-h">Three builds, all running</h2>
-          <p class="lead">Each one is public, with its code on GitHub.</p>
+          <h2 id="builds-h">Four builds, all running</h2>
+          <p class="lead">Each one is live or has its real run on record, with code on GitHub where it can be shared.</p>
         </div>
         <ul class="ruled">
           <li><a href="#finsage"><span class="r-name">FinSage</span><span class="r-line">Personal-finance workspace for young investors in India</span><span class="tag tag--in">Live</span></a></li>
+          <li><a href="#saathverse"><span class="r-name">SaathVerse</span><span class="r-line">One campus platform: classmates by skill, chat, clubs, teams and startups</span><span class="tag tag--in">Live</span></a></li>
           <li><a href="#haven"><span class="r-name">Haven</span><span class="r-line">Students find a travel partner home, with a fog check first</span><span class="tag tag--in">Live</span></a></li>
           <li><a href="#crew"><span class="r-name">Night Shift Crew</span><span class="r-line">AI agents that fix code issues overnight and open pull requests</span><span class="tag tag--on">Ran 6.5 hours</span></a></li>
         </ul>
@@ -81,18 +82,19 @@
       <div class="container split">
         <div class="split-text">
           <h2 id="fs-h">FinSage</h2>
-          <p class="lead">A personal project for young investors in India: stocks, funds, debts and goals in rupees.</p>
+          <p class="lead">A personal project for young investors in India: stocks, funds, debts and goals in one free place, in rupees.</p>
           <ul class="points">
             <li><strong>Prices that keep up.</strong> Holdings found by name, refreshed twice a day from Yahoo Finance and AMFI.</li>
+            <li><strong>Buys, sells and returns.</strong> Each holding keeps its trades, with profit from sales, long or short term, and a yearly return (XIRR).</li>
+            <li><strong>Value over time.</strong> A daily chart of what your holdings were worth against what you put in.</li>
             <li><strong>NSE market view.</strong> Indices, sectors, India VIX and each held stock against the Nifty 50.</li>
-            <li><strong>Reports from your own numbers.</strong> Returns, allocation and debt-payoff plans.</li>
             <li><strong>AI that explains.</strong> Gemini, with OpenRouter as a fallback, explains the portfolio and never recommends a trade.</li>
           </ul>
-          <p class="stackline">React, TypeScript, Supabase Edge Functions, PostgreSQL with row-level security, Gemini, Vercel</p>
+          <p class="stackline">React, TypeScript, Recharts, Supabase Edge Functions, PostgreSQL with row-level security, Gemini, Vercel</p>
           <p class="links"><a href="https://fin-sage-olive.vercel.app" target="_blank" rel="noopener">Open the live app</a><a href="https://github.com/tharunkumar666/finSage" target="_blank" rel="noopener">Code on GitHub</a></p>
         </div>
         <figure class="frame tilt" data-slot="finsage" data-kind="product">
-          <img src="assets/screens/finsage-home-desktop.webp" alt="FinSage home screen with investments, goals and debt" width="1800" height="1125" loading="lazy" />
+          <img src="assets/screens/finsage-home-desktop.webp" alt="FinSage home screen: a money map of investments, goals and debt" width="1800" height="1125" loading="lazy" />
         </figure>
       </div>
       <div class="container">
@@ -100,12 +102,30 @@
       </div>
     </section>
 
-    <!-- Haven -->
-    <section class="sec" id="haven" aria-labelledby="haven-h" tabindex="-1">
+    <!-- SaathVerse -->
+    <section class="sec" id="saathverse" aria-labelledby="sv-h" tabindex="-1">
       <div class="container split split--flip">
-        <figure class="frame tilt tilt--flip" data-slot="haven" data-kind="product">
-          <img src="assets/screens/haven-home-desktop.webp" alt="Haven home screen: say where you are going" width="1800" height="1125" loading="lazy" />
+        <figure class="frame tilt tilt--flip" data-slot="saathverse" data-kind="product">
+          <img src="assets/screens/saathverse-home-desktop.webp" alt="SaathVerse home screen: someone on your campus already knows how" width="1800" height="1125" loading="lazy" />
         </figure>
+        <div class="split-text">
+          <h2 id="sv-h">SaathVerse</h2>
+          <p class="lead">A live platform for a campus, built with Harshit Verma and Rishabh Jaiswal. Students find classmates by skill, chat, join clubs and build teams.</p>
+          <ul class="points">
+            <li><strong>Private by design.</strong> Each college is separate, students join with their college email, and chats are end-to-end encrypted.</li>
+            <li><strong>Today on campus.</strong> A daily card and a morning summary: club events, hackathons closing soon and new students in your branch.</li>
+            <li><strong>Startups students can trust.</strong> Campus backing replaces an AI score, and a private AI pitch check quotes the founder’s own words and verifies every quote.</li>
+            <li><strong>Tested permissions.</strong> 74 checks on a real backend decide who may read, change and remove what, with nightly backups.</li>
+          </ul>
+          <p class="stackline">React, TypeScript, Supabase with row-level security, Cloudflare Workers, web push notifications, Docker</p>
+          <p class="links"><a href="https://saathverse.com" target="_blank" rel="noopener">Open saathverse.com</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Haven -->
+    <section class="sec sec--tint" id="haven" aria-labelledby="haven-h" tabindex="-1">
+      <div class="container split">
         <div class="split-text">
           <h2 id="haven-h">Haven</h2>
           <p class="lead">A live app on AWS where college students find another student going the same way home, on the same day.</p>
@@ -118,11 +138,14 @@
           <p class="stackline">AWS Lambda, DynamoDB, Cognito, EventBridge, SES, Bedrock, SAM, React</p>
           <p class="links"><a href="https://haven-d3h.pages.dev" target="_blank" rel="noopener">Open the live site</a><a href="https://github.com/tharunkumar666/haven" target="_blank" rel="noopener">Code on GitHub</a></p>
         </div>
+        <figure class="frame tilt" data-slot="haven" data-kind="product">
+          <img src="assets/screens/haven-home-desktop.webp" alt="Haven home screen: say where you are going" width="1800" height="1125" loading="lazy" />
+        </figure>
       </div>
     </section>
 
     <!-- Night Shift Crew: figures in plain black -->
-    <section class="sec sec--tint" id="crew" aria-labelledby="crew-h" tabindex="-1">
+    <section class="sec" id="crew" aria-labelledby="crew-h" tabindex="-1">
       <div class="container">
         <div class="head-split">
           <h2 id="crew-h">Night Shift Crew</h2>
@@ -196,8 +219,8 @@
           <dl class="pairs">
             <div><dt>GenAI</dt><dd>LLM APIs, Gemini, OpenRouter, Amazon Bedrock, prompt engineering</dd></div>
             <div><dt>Agents</dt><dd>Multi-agent workflows, Omega, Claude Code, SonarQube</dd></div>
-            <div><dt>Cloud</dt><dd>AWS Lambda, DynamoDB, Cognito, EventBridge, SES, SAM, Vercel</dd></div>
-            <div><dt>Web</dt><dd>React, TypeScript, Vite, Tailwind CSS, Supabase</dd></div>
+            <div><dt>Cloud</dt><dd>AWS Lambda, DynamoDB, Cognito, EventBridge, SES, SAM, Cloudflare Workers, Vercel</dd></div>
+            <div><dt>Web</dt><dd>React, TypeScript, Vite, Tailwind CSS, Supabase, web push</dd></div>
             <div><dt>ML and data</dt><dd>Python, SQL, PostgreSQL, CNNs, SARIMAX, classification</dd></div>
             <div><dt>Delivery</dt><dd>Git, GitHub Actions, testing, CI/CD</dd></div>
           </dl>

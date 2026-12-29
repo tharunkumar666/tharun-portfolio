@@ -12,6 +12,7 @@
 /* Hallmark · waive 44c · the screen stack paints from y 255 to y 742 beside the text, centred on it · the FinSage and Haven screens fill the hero, the linter reads the text block alone */
 /* Hallmark · waive 79 · the stack’s front screen ends at y 742 of 900 · the two live screens carry the lower hero, the copy stays at a headline and one sentence */
 /* Hallmark · dismissed 76 · the Commons files are the Oracle and Databricks logos, not photographs · they mark the user’s own certificates from those companies, so no photo credit applies */
+/* Hallmark · dismissed 59 · ten sections, each a real build or record · the four live builds each need their own screen for a recruiter to judge them */
 /* Hallmark · dropped the footer disclaimer at the user’s request; the FinSage section keeps its SEBI caveat
  * Hallmark · dropped #strategy notebook · the user agreed to move it out of the lead */
 @import url("./tokens.css");
